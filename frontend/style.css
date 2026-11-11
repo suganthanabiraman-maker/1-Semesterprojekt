@@ -1,4 +1,4 @@
-/* NYT: mørk side som på skitsen */
+/* Hele siden: mørk som på skitsen */
 body {
     background: #121212;
     color: white;
@@ -6,19 +6,19 @@ body {
     padding: 20px;
 }
 
-/* NYT: overskriften i midten */
+/* Overskriften i midten */
 h1 {
     text-align: center;
 }
 
-/* (det havde I før) to kolonner ved siden af hinanden */
+/* To kolonner ved siden af hinanden */
 .Layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
 }
 
-/* NYT: kolonnerne bliver runde bokse */
+/* Kolonnerne bliver runde bokse */
 .venstre,
 .hoejre {
     border: 1px solid #444;
@@ -26,18 +26,18 @@ h1 {
     padding: 20px;
 }
 
-/* NYT: venstre kolonne stabler indholdet lodret */
+/* Venstre kolonne stabler indholdet lodret */
 .venstre {
     display: flex;
     flex-direction: column;
 }
 
-/* NYT: skubber afspilleren ned i bunden */
+/* Skubber afspilleren ned i bunden */
 .afspiller {
     margin-top: auto;
 }
 
-/* NYT: pænere søgefelt */
+/* Søgefeltet */
 #soegefelt {
     width: 100%;
     box-sizing: border-box;
@@ -48,7 +48,25 @@ h1 {
     color: white;
 }
 
-/* (det havde I før) boksen med billedet af sangen */
+/* Forslagene under søgefeltet */
+#forslag {
+    list-style: none;
+    padding: 0;
+    margin: 5px 0 0 0;
+}
+
+#forslag li {
+    padding: 8px 12px;
+    background: #1e1e1e;
+    border-bottom: 1px solid #333;
+    cursor: pointer;
+}
+
+#forslag li:hover {
+    background: #333;
+}
+
+/* Boksen med den sang, der spiller nu */
 .cover {
     height: 200px;
     border: 1px solid #444;
@@ -56,16 +74,17 @@ h1 {
     display: flex;
     align-items: center;
     justify-content: center;
+    text-align: center;
+    padding: 10px;
     margin-bottom: 15px;
 }
 
-/* (det havde I før) knapperne på række */
+/* Knapperne på række */
 .knapper {
     display: flex;
     justify-content: space-around;
 }
 
-/* NYT: knapperne uden grå kant */
 .knapper button {
     background: none;
     border: none;
@@ -74,7 +93,7 @@ h1 {
     cursor: pointer;
 }
 
-/* NYT: tiderne i hver sin side */
+/* Tiderne i hver sin side */
 .tid {
     display: flex;
     justify-content: space-between;
@@ -82,7 +101,7 @@ h1 {
     color: #aaa;
 }
 
-/* NYT: tidslinjen, den grå bjælke */
+/* Tidslinjen: den grå bjælke */
 .progress {
     height: 8px;
     background: #333;
@@ -90,7 +109,7 @@ h1 {
     margin-top: 5px;
 }
 
-/* NYT: tidslinjen, den hvide del */
+/* Tidslinjen: den hvide del */
 .progress-fyld {
     width: 20%;
     height: 100%;
@@ -98,18 +117,22 @@ h1 {
     border-radius: 4px;
 }
 
-/* NYT: playlisterne i to kolonner */
+/* Playlisterne i to kolonner */
 .playlist-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px;
 }
 
-/* NYT: hver playliste er en rund boks */
+/* Hver playliste er en rund boks */
 .playlist {
     border: 1px solid #444;
     border-radius: 12px;
     padding: 40px 10px;
     text-align: center;
     cursor: pointer;
+}
+
+.playlist:hover {
+    border-color: #888;
 }

@@ -2,8 +2,6 @@ import pg from 'pg';
 import dotenv from 'dotenv';
 
 dotenv.config();
-
-
 const env = {
     host: process.env.PG_HOST,
     port: parseInt(process.env.PG_PORT),
@@ -22,3 +20,4 @@ export async function connect() {
 export function pool() {
     return new pg.Pool(env);
 }
+

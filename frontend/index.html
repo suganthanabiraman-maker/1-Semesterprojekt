@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="da">
 <head>
     <meta charset="UTF-8">
@@ -12,22 +12,14 @@
 
         <div class="venstre">
             <h2>Søgning efter kunstner</h2>
-
-            <!-- NYT START: søgefeltet ligger nu i en form -->
-            <form action="/api/search" method="get">
-                <input id="soegefelt" name="text" placeholder="Søg på sang, kunstner eller album">
-            </form>
-            <!-- NYT SLUT -->
+            <input id="soegefelt" placeholder="Søg på sang, kunstner eller album">
+            <ul id="forslag"></ul>
 
             <h3>I køen</h3>
-            <ul id="koe">
-                <li>Sang 1 – Artist A</li>
-                <li>Sang 2 – Artist B</li>
-                <li>Sang 3 – Artist C</li>
-            </ul>
+            <ul id="koe"></ul>
 
             <div class="afspiller">
-                <div class="cover">Nu spiller</div>
+                <div class="cover" id="nu-spiller">Nu spiller</div>
 
                 <div class="knapper">
                     <button id="forrige">⏮</button>
@@ -49,15 +41,17 @@
             <h2>Playlister og kontekst</h2>
 
             <div class="playlist-grid">
-                <div class="playlist">Rolig Middag</div>
-                <div class="playlist">Fest / Hype</div>
-                <div class="playlist">Løbetur</div>
-                <div class="playlist">Studiefokus</div>
-                <div class="playlist">Late Night</div>
-                <div class="playlist">Chill Lounge</div>
+                <div class="playlist" id="rolig-middag">Rolig Middag</div>
+                <div class="playlist" id="fest">Fest / Hype</div>
+                <div class="playlist" id="loebetur">Løbetur</div>
+                <div class="playlist" id="studiefokus">Studiefokus</div>
+                <div class="playlist" id="late-night">Late Night</div>
+                <div class="playlist" id="chill-lounge">Chill Lounge</div>
             </div>
         </div>
 
     </div>
+
+    <script src="script.js"></script>
 </body>
 </html>

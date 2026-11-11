@@ -7,14 +7,13 @@ console.log(`Recreating database on ${timestamp}...`);
 
 await db.query('drop table if exists artists');
 await db.query('drop table if exists albums');
-await db.query('drop table if exists media_types');
 await db.query('drop table if exists tracks');
 await db.query('drop table if exists genres');
 await db.query('drop table if exists users');
 await db.query('drop table if exists playlists');
 await db.query('drop table if exists playlist_track');
 
-await db.query(`
+await db.query(` 
     create table artists (
         artist_id   integer,
         stage_name  text,
