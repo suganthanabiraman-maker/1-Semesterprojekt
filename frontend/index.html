@@ -10,10 +10,14 @@
 
     <div class="Layout">
 
-        <!-- VENSTRE KOLONNE -->
         <div class="venstre">
             <h2>Søgning efter kunstner</h2>
-            <input id="soegefelt" placeholder="Søg på sang, kunstner eller album">
+
+            <!-- NYT START: søgefeltet ligger nu i en form -->
+            <form action="/api/search" method="get">
+                <input id="soegefelt" name="text" placeholder="Søg på sang, kunstner eller album">
+            </form>
+            <!-- NYT SLUT -->
 
             <h3>I køen</h3>
             <ul id="koe">
@@ -22,37 +26,25 @@
                 <li>Sang 3 – Artist C</li>
             </ul>
 
-            <!-- NYT: en kasse rundt om hele afspilleren -->
             <div class="afspiller">
-
-                <!-- (det havde I før) billedet af sangen -->
                 <div class="cover">Nu spiller</div>
 
-                <!-- (det havde I før) knapperne -->
                 <div class="knapper">
                     <button id="forrige">⏮</button>
                     <button id="afspil">▶</button>
                     <button id="naeste">⏭</button>
                 </div>
 
-                <!-- NYT: tiderne 0:33 og 3:21 -->
                 <div class="tid">
                     <span>0:33</span>
                     <span>3:21</span>
                 </div>
-
-                <!-- NYT: tidslinjen (den grå bjælke med hvid del) -->
                 <div class="progress">
                     <div class="progress-fyld"></div>
                 </div>
-
             </div>
-            <!-- NYT slut: her lukker afspiller-kassen -->
-
         </div>
-        <!-- her lukker venstre kolonne -->
 
-        <!-- HØJRE KOLONNE (uændret) -->
         <div class="hoejre">
             <h2>Playlister og kontekst</h2>
 
@@ -67,9 +59,5 @@
         </div>
 
     </div>
-
-    <script src="script.js"></script>
 </body>
 </html>
-
-
