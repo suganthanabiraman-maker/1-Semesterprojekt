@@ -1,55 +1,75 @@
-
-
 <!DOCTYPE html>
 <html lang="da">
 <head>
     <meta charset="UTF-8">
-    <title>Next track</title>
+    <title>Next Track</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <h1>NEXT TRACK</h1>
 
-<h1>NEXT TRACK</h1>
-<h2>Søgning efter kunstner</h2>
-<input id="soegefelt" placeholder="Søg på sang, kunstner eller album">
-<div class="Layout">
-   <div class="layout">
-    <div class="kolonner">
-        <h2>Playlister og kontekst</h2>
+    <div class="Layout">
 
-        <div class="playlist-grid">
-            <div class="playlist"></div>
-            <div class="playlist"></div>
-            <div class="playlist"></div>
-            <div class="playlist"></div>
-            <div class="playlist"></div>
-            <div class="playlist"></div>
+        <!-- VENSTRE KOLONNE -->
+        <div class="venstre">
+            <h2>Søgning efter kunstner</h2>
+            <input id="soegefelt" placeholder="Søg på sang, kunstner eller album">
+
+            <h3>I køen</h3>
+            <ul id="koe">
+                <li>Sang 1 – Artist A</li>
+                <li>Sang 2 – Artist B</li>
+                <li>Sang 3 – Artist C</li>
+            </ul>
+
+            <!-- NYT: en kasse rundt om hele afspilleren -->
+            <div class="afspiller">
+
+                <!-- (det havde I før) billedet af sangen -->
+                <div class="cover">Nu spiller</div>
+
+                <!-- (det havde I før) knapperne -->
+                <div class="knapper">
+                    <button id="forrige">⏮</button>
+                    <button id="afspil">▶</button>
+                    <button id="naeste">⏭</button>
+                </div>
+
+                <!-- NYT: tiderne 0:33 og 3:21 -->
+                <div class="tid">
+                    <span>0:33</span>
+                    <span>3:21</span>
+                </div>
+
+                <!-- NYT: tidslinjen (den grå bjælke med hvid del) -->
+                <div class="progress">
+                    <div class="progress-fyld"></div>
+                </div>
+
+            </div>
+            <!-- NYT slut: her lukker afspiller-kassen -->
+
         </div>
+        <!-- her lukker venstre kolonne -->
+
+        <!-- HØJRE KOLONNE (uændret) -->
+        <div class="hoejre">
+            <h2>Playlister og kontekst</h2>
+
+            <div class="playlist-grid">
+                <div class="playlist">Rolig Middag</div>
+                <div class="playlist">Fest / Hype</div>
+                <div class="playlist">Løbetur</div>
+                <div class="playlist">Studiefokus</div>
+                <div class="playlist">Late Night</div>
+                <div class="playlist">Chill Lounge</div>
+            </div>
+        </div>
+
     </div>
-    <div class="playlist-grid">
-    <div class="playlist">
-        <img src="images/album1.jpg" alt="Album 1">
-    </div>
-    <div class="playlist">
-        <img src="images/album2.jpg" alt="Album 2">
-    </div>
-    <div class="playlist">
-        <img src="images/album3.jpg" alt="Album 3">
-    </div>
-    <div class="playlist">
-        <img src="images/album4.jpg" alt="Album 4">
-    </div>
-    <div class="playlist">
-        <img src="images/album5.jpg" alt="Album 5">
-    </div>
-    <div class="playlist">
-        <img src="images/album6.jpg" alt="Album 6">
-    </div>
-    
-    </div>
-</div>
+
+    <script src="script.js"></script>
 </body>
 </html>
-
 
 

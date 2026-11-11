@@ -1,23 +1,115 @@
-.layout {
-    display: flex;
+/* NYT: mørk side som på skitsen */
+body {
+    background: #121212;
+    color: white;
+    font-family: sans-serif;
+    padding: 20px;
+}
+
+/* NYT: overskriften i midten */
+h1 {
+    text-align: center;
+}
+
+/* (det havde I før) to kolonner ved siden af hinanden */
+.Layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 20px;
 }
 
-.kolonner {
-    flex: 1;
-    background-color: #333;
+/* NYT: kolonnerne bliver runde bokse */
+.venstre,
+.hoejre {
+    border: 1px solid #444;
+    border-radius: 12px;
     padding: 20px;
-    border-radius: 8px;
 }
 
+/* NYT: venstre kolonne stabler indholdet lodret */
+.venstre {
+    display: flex;
+    flex-direction: column;
+}
+
+/* NYT: skubber afspilleren ned i bunden */
+.afspiller {
+    margin-top: auto;
+}
+
+/* NYT: pænere søgefelt */
+#soegefelt {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #444;
+    background: #1e1e1e;
+    color: white;
+}
+
+/* (det havde I før) boksen med billedet af sangen */
+.cover {
+    height: 200px;
+    border: 1px solid #444;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+/* (det havde I før) knapperne på række */
+.knapper {
+    display: flex;
+    justify-content: space-around;
+}
+
+/* NYT: knapperne uden grå kant */
+.knapper button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* NYT: tiderne i hver sin side */
+.tid {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    color: #aaa;
+}
+
+/* NYT: tidslinjen, den grå bjælke */
+.progress {
+    height: 8px;
+    background: #333;
+    border-radius: 4px;
+    margin-top: 5px;
+}
+
+/* NYT: tidslinjen, den hvide del */
+.progress-fyld {
+    width: 20%;
+    height: 100%;
+    background: white;
+    border-radius: 4px;
+}
+
+/* NYT: playlisterne i to kolonner */
 .playlist-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr 1fr;
     gap: 15px;
 }
 
+/* NYT: hver playliste er en rund boks */
 .playlist {
-    height: 140px;
-    background-color: gray;
-    border-radius: 8px;
+    border: 1px solid #444;
+    border-radius: 12px;
+    padding: 40px 10px;
+    text-align: center;
+    cursor: pointer;
 }

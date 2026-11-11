@@ -11,11 +11,11 @@ console.log(`Recreating database on ${timestamp}...`);
 
 await db.query('drop table if exists artists');
 await db.query('drop table if exists albums');
-await db.query('drop table if exists media_types');
 await db.query('drop table if exists tracks');
 await db.query('drop table if exists genres');
 await db.query('drop table if exists playlists');
 await db.query('drop table if exists playlist_track');
+await db.query('drop table if exists user');
 
 // Opret tabellerne
 
@@ -41,7 +41,6 @@ await db.query(`
     create table tracks (
         track_id      integer,
         album_id      integer,
-        media_type_id integer,
         genre_id      integer,
         milliseconds  integer,
         bytes         bigint,
@@ -71,6 +70,16 @@ await db.query(`
     create table playlist_track (
         playlist_id integer,
         track_id    integer
+    )
+`);
+
+await db.query(`
+    create table users (
+        user_id  bigint,
+        name     text,
+        email    text,
+        active   boolean,
+        created  timestamp
     )
 `);
 
