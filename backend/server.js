@@ -18,9 +18,10 @@ async function onGetNextTrack(request, response) {
         from     tracks
         join     albums using (album_id)
         join     artists using (artist_id)
-        order by random()
+        order by random()                   
         limit    1`);
     response.json(dbResult.rows[0]);
+    // det der order by random???? jeg ved ikke om det noget vi har lært.
 }
 
 async function onGetNextTrackForGenre(request, response) {
