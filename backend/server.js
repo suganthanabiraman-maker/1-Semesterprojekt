@@ -9,6 +9,7 @@ server.use(express.static('frontend'));
 server.use(onEachRequest);
 server.get('/api/nextTrack', onGetNextTrack);
 server.get('/api/genre/:genre/nextTrack', onGetNextTrackForGenre);
+server.get('/api/genre/:genre/tracks', onGetTracksForGenre);
 server.get('/api/search', onGetSearch);
 server.post('/api/user/:user/like/:track', onPostLike);
 server.delete('/api/user/:user/like/:track', onDeleteLike);    // NYT
@@ -44,6 +45,21 @@ async function onGetNextTrackForGenre(request, response) {
     } else {
         response.json(rows[0]);
     }
+}
+// Hent alle sange fra en genre
+async function onGetTracksForGenre(request, response) {
+    const genre = request.params.genre;
+
+    const dbResult = await db.query(`
+        select tracks.track_id, tracks.title, stage_name, albums.title as album
+        from tracks
+        join albums using (album_id)
+        join artists using (artist_id)
+        join genres using (genre_id)
+        where genres.name = $1
+        order by tracks.title asc`, [genre]);
+
+    response.json(dbResult.rows);
 }
 
 async function onGetSearch(request, response) {

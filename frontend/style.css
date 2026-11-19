@@ -86,6 +86,30 @@ h1 {
     background: #333;
 }
 
+/* NYT: Giv sanglisten sin egen scrollbar */
+#koe {
+    max-height: 300px;
+    overflow-y: auto;
+}
+/* Sort scrollbar til sanglisten */
+#koe {
+    scrollbar-color: #333 #121212;
+    scrollbar-width: thin;
+}
+
+#koe::-webkit-scrollbar {
+    width: 8px;
+}
+
+#koe::-webkit-scrollbar-track {
+    background: #121212;
+}
+
+#koe::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 10px;
+}
+
 /* Boksen med den sang, der spiller nu */
 .cover {
     height: 200px;
@@ -204,9 +228,8 @@ h1 {
 }
 
 /* Højre kolonne */
-.hoejre {
-    display: flex;
-    flex-direction: column;
+.hoejre h3 {
+    margin-top: auto;
 }
 
 /* Gør billederne på playlisterne større */
@@ -217,4 +240,21 @@ h1 {
 /* Flytter Mine likes ned i bunden */
 .hoejre h3 {
     margin-top: auto;
+}
+/* Flyt Mine likes længere ned */
+.hoejre {
+    display: flex;
+    flex-direction: column;
+}
+
+.hoejre h3 {
+    margin-top: 80px;
+}
+/* Sangene i køen kan klikkes for at fjerne dem */
+#koe li {
+    cursor: pointer;
+}
+
+#koe li:hover {
+    text-decoration: line-through;
 }
