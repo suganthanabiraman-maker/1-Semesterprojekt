@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="da">
 <head>
     <meta charset="UTF-8">
@@ -7,6 +7,14 @@
 </head>
 <body>
     <h1>NEXT TRACK</h1>
+
+    <select id="bruger">
+        <option value="0">Torill</option>
+        <option value="1">Henrik</option>
+        <option value="2">Mikkel</option>
+        <option value="3">Thomas</option>
+        <option value="4">Susanne</option>
+    </select>
 
     <div class="Layout">
 
@@ -25,6 +33,7 @@
                     <button id="forrige">⏮</button>
                     <button id="afspil">▶</button>
                     <button id="naeste">⏭</button>
+                    <button id="like">Like</button>
                 </div>
 
                 <div class="tid">
@@ -48,6 +57,10 @@
                 <div class="playlist" id="late-night">Late Night</div>
                 <div class="playlist" id="chill-lounge">Chill Lounge</div>
             </div>
+
+            <h3>Mine likes</h3>
+            <div class="playlist" id="mine-likes-playlist">Afspil mine likes</div>
+            <ul id="mine-likes"></ul>
         </div>
 
     </div>

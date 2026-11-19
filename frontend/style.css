@@ -136,3 +136,12 @@ h1 {
 .playlist:hover {
     border-color: #888;
 }
+
+/* Sangene i "Mine likes" kan klikkes for at slette */
+#mine-likes li {
+    cursor: pointer;
+}
+
+#mine-likes li:hover {
+    text-decoration: line-through;
+}

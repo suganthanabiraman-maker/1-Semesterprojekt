@@ -10,6 +10,7 @@ await db.query('drop table if exists albums');
 await db.query('drop table if exists tracks');
 await db.query('drop table if exists genres');
 await db.query('drop table if exists users');
+await db.query('drop table if exists likes');
 await db.query('drop table if exists playlists');
 await db.query('drop table if exists playlist_track');
 
@@ -33,7 +34,7 @@ await db.query(`
     create table tracks (
         track_id      integer,
         album_id      integer,
-        media_type_id integer,
+         media_type_id integer,
         genre_id      integer,
         milliseconds  integer,
         bytes         bigint,
@@ -55,6 +56,13 @@ await db.query(`
         active      boolean,
         screen_name text,
         email       text
+    )
+`);
+await db.query(`
+    create table likes (
+        user_id bigint,
+        track_id integer,
+        liked_on timestamp default now()
     )
 `);
 await db.query(`
@@ -83,7 +91,7 @@ await upload(db, 'db/albums.csv', `
     with csv header encoding 'UTF-8'
 `);
 await upload(db, 'db/tracks.csv', `
-    copy tracks (track_id, title, album_id, media_type_id, genre_id, milliseconds, bytes, unit_price)
+    copy tracks (track_id, title, album_id,  media_type_id, genre_id, milliseconds, bytes, unit_price)
     from stdin
     with csv header encoding 'win1252'
 `);
