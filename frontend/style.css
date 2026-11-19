@@ -162,3 +162,39 @@ h1 {
 #mine-likes li:hover {
     text-decoration: line-through;
 }
+
+
+/* Billeder til de seks playlister */
+
+#rolig-middag {
+    background-image: url("images/middag.jpg");
+}
+
+#fest {
+    background-image: url("images/fest.jpg");
+}
+
+#loebetur {
+    background-image: url("images/loebetur.jpg");
+}
+
+#studiefokus {
+    background-image: url("images/studie.jpg");
+}
+
+#late-night {
+    background-image: url("images/night.jpg");
+}
+
+#chill-lounge {
+    background-image: url("images/chill.jpg");
+}
+
+/* Fælles indstillinger for billederne */
+.playlist-grid .playlist {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+    text-shadow: 2px 2px 4px black;
+}
