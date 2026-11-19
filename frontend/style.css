@@ -82,7 +82,8 @@ h1 {
 /* Knapperne på række */
 .knapper {
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
+    gap: 30px;
 }
 
 .knapper button {
