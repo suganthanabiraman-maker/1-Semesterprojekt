@@ -12,11 +12,14 @@ h1 {
 }
 
 /* To kolonner ved siden af hinanden */
+
 .Layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
+    min-height: calc(100vh - 170px);
 }
+
 
 /* Kolonnerne bliver runde bokse */
 .venstre,
@@ -197,4 +200,20 @@ h1 {
     background-repeat: no-repeat;
     color: white;
     text-shadow: 2px 2px 4px black;
+}
+
+/* Højre kolonne */
+.hoejre {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Gør billederne på playlisterne større */
+.playlist-grid .playlist {
+    padding: 65px 10px;
+}
+
+/* Flytter Mine likes ned i bunden */
+.hoejre h3 {
+    margin-top: auto;
 }
