@@ -1,5 +1,4 @@
-
- // Find tingene på siden
+// Find tingene på siden
 const searchInput = document.getElementById('soegefelt');
 const suggestions = document.getElementById('forslag');
 const queue = document.getElementById('koe');
@@ -30,7 +29,7 @@ nextButton.addEventListener('click', onClickNext);
 previousButton.addEventListener('click', onClickPrevious);
 playButton.addEventListener('click', onClickPlay);
 likeButton.addEventListener('click', onClickLike);
-userSelect.addEventListener('change', showLikes);
+userSelect.addEventListener('change', onChangeUser);                    // ÆNDRET
 likesList.addEventListener('click', onClickDeleteLike);
 document.getElementById('rolig-middag').addEventListener('click', onClickRoligMiddag);
 document.getElementById('fest').addEventListener('click', onClickFest);
@@ -270,6 +269,25 @@ async function onClickDeleteLike(event) {
 
     const user = userSelect.value;
     await fetch(`/api/user/${user}/like/${event.target.id}`, { method: 'DELETE' });
+    showLikes();
+}
+
+// NYT: når man skifter bruger, nulstilles afspilleren og køen
+function onChangeUser() {
+    queue.innerHTML = '';
+    nowPlaying.textContent = 'Nu spiller';
+
+    playlistTracks = [];
+    playlistIndex = 0;
+
+    currentGenre = '';
+    currentTrackId = '';
+    previousText = '';
+    previousId = '';
+
+    isPlaying = false;
+    playButton.textContent = '▶';
+
     showLikes();
 }
 
