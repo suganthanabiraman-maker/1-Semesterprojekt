@@ -56,11 +56,13 @@ async function onSearch() {
     for (let i = 0; i < tracks.length; i++) {
         const li = document.createElement('li');
         li.textContent = `${tracks[i].title} – ${tracks[i].stage_name}`;
+        li.id = tracks[i].track_id;                 // NYT: sangens id, så den kan likes
         suggestions.appendChild(li);
     }
 }
 
 // Klik på et forslag: sangen lægges i køen
+// Klik på et forslag: sangen lægges i køen og spiller
 function onClickSuggestion(event) {
     if (event.target === suggestions) {
         return;
@@ -75,11 +77,15 @@ function onClickSuggestion(event) {
 
     const li = document.createElement('li');
     li.textContent = event.target.textContent;
+    li.id = event.target.id;                                     // NYT: sangen i køen får også id
     queue.appendChild(li);
+
+    playTrack(event.target.textContent, event.target.id);        // NYT: sangen spiller med det samme
 
     suggestions.innerHTML = '';
     searchInput.value = '';
 }
+
 
 // Fjern en sang fra playlisten
 function onClickQueue(event) {
@@ -173,7 +179,7 @@ async function onClickNext() {
     }
 
     if (queue.children.length > 0) {
-        playTrack(queue.children[0].textContent, '');
+        playTrack(queue.children[0].textContent, queue.children[0].id);   // NYT: id med fra køen
         queue.children[0].remove();
         return;
     }

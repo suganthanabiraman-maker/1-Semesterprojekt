@@ -73,7 +73,7 @@ async function onGetSearch(request, response) {
         or       stage_name ilike $1
         or       albums.title ilike $1
         order by tracks.title asc
-        limit    10`, ['%' + text + '%']);
+        limit    10`, [text + '%']);          // ÆNDRET: før stod der ['%' + text + '%']
     response.json(dbResult.rows);
 }
 
