@@ -61,30 +61,19 @@ async function onSearch() {
     }
 }
 
-// Klik på et forslag: sangen lægges i køen
-// Klik på et forslag: sangen lægges i køen og spiller
+
+// Klik på et forslag: sangen spiller i afspilleren
 function onClickSuggestion(event) {
     if (event.target === suggestions) {
         return;
     }
 
-    if (playlistTracks.length > 0) {
-        playlistTracks = [];
-        playlistIndex = 0;
-        currentGenre = '';
-        queue.innerHTML = '';
-    }
-
-    const li = document.createElement('li');
-    li.textContent = event.target.textContent;
-    li.id = event.target.id;                                     // NYT: sangen i køen får også id
-    queue.appendChild(li);
-
-    playTrack(event.target.textContent, event.target.id);        // NYT: sangen spiller med det samme
+    playTrack(event.target.textContent, event.target.id);
 
     suggestions.innerHTML = '';
     searchInput.value = '';
 }
+
 
 
 // Fjern en sang fra playlisten

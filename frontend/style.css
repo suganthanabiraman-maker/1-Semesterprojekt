@@ -267,3 +267,9 @@ h1 {
 #mine-likes li:hover {
     text-decoration: line-through;
 }
+
+/* NYT: Mine likes får en scroll i stedet for at gøre siden længere */
+#mine-likes {
+    max-height: 250px;
+    overflow-y: auto;
+}
