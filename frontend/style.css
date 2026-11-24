@@ -1,6 +1,8 @@
-/* Hele siden: mørk som på skitsen */
+/* Hele siden: farveovergang fra orange til pink til lilla */
 body {
-    background: #121212;
+    background: linear-gradient(160deg, #ff7a59 0%, #e8436f 35%, #7b2ff7 75%, #2b1055 100%);
+    background-attachment: fixed; /* baggrunden står stille, når man scroller */
+    min-height: 100vh;            /* baggrunden fylder hele skærmen */
     color: white;
     font-family: sans-serif;
     padding: 20px;
@@ -9,10 +11,10 @@ body {
 /* Overskriften i midten */
 h1 {
     text-align: center;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
 }
 
 /* To kolonner ved siden af hinanden */
-
 .Layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -20,17 +22,25 @@ h1 {
     min-height: calc(100vh - 170px);
 }
 
-
-/* Kolonnerne bliver runde bokse */
+/* Kolonnerne bliver runde "glas"-bokse */
 .venstre,
 .hoejre {
-    border: 1px solid #444;
+    background: rgba(18, 18, 28, 0.45);          /* mørk, men halvt gennemsigtig */
+    backdrop-filter: blur(18px);                 /* slører baggrunden bag boksen */
+    border: 1px solid rgba(255, 255, 255, 0.14); /* svag hvid kant */
     border-radius: 12px;
     padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
 }
 
 /* Venstre kolonne stabler indholdet lodret */
 .venstre {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Højre kolonne stabler også indholdet lodret */
+.hoejre {
     display: flex;
     flex-direction: column;
 }
@@ -47,13 +57,9 @@ h1 {
     padding: 16px 20px;
     font-size: 18px;
     border-radius: 30px;
-    border: 2px solid #444;
-    background: #1e1e1e;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
     color: white;
-}
-/* Skjul feltet, når der ingen resultater er */
-#forslag:empty {
-    display: none;
 }
 
 /* Forslagene under søgefeltet */
@@ -61,7 +67,7 @@ h1 {
     list-style: none;
     padding: 0;
     margin: 8px 0 0 0;
-    background: #1e1e1e;
+    background: rgba(18, 18, 28, 0.85);
     border-radius: 12px;
     max-height: 200px;
     overflow-y: auto;
@@ -74,26 +80,24 @@ h1 {
 
 #forslag li {
     padding: 12px 16px;
-    border-bottom: 1px solid #333;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     cursor: pointer;
 }
+
 /* Sidste resultat har ingen streg under */
 #forslag li:last-child {
     border-bottom: none;
-
 }
+
 #forslag li:hover {
-    background: #333;
+    background: rgba(255, 255, 255, 0.12);
 }
 
-/* NYT: Giv sanglisten sin egen scrollbar */
+/* Sanglisten (køen) får sin egen scrollbar */
 #koe {
     max-height: 300px;
     overflow-y: auto;
-}
-/* Sort scrollbar til sanglisten */
-#koe {
-    scrollbar-color: #333 #121212;
+    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
     scrollbar-width: thin;
 }
 
@@ -102,18 +106,27 @@ h1 {
 }
 
 #koe::-webkit-scrollbar-track {
-    background: #121212;
+    background: transparent;
 }
 
 #koe::-webkit-scrollbar-thumb {
-    background: #333;
+    background: rgba(255, 255, 255, 0.3);
     border-radius: 10px;
+}
+
+/* Sangene i køen kan klikkes for at fjerne dem */
+#koe li {
+    cursor: pointer;
+}
+
+#koe li:hover {
+    text-decoration: line-through;
 }
 
 /* Boksen med den sang, der spiller nu */
 .cover {
     height: 200px;
-    border: 1px solid #444;
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 12px;
     display: flex;
     align-items: center;
@@ -143,13 +156,13 @@ h1 {
     display: flex;
     justify-content: space-between;
     margin-top: 10px;
-    color: #aaa;
+    color: #ddd;
 }
 
 /* Tidslinjen: den grå bjælke */
 .progress {
     height: 8px;
-    background: #333;
+    background: rgba(255, 255, 255, 0.2);
     border-radius: 4px;
     margin-top: 5px;
 }
@@ -171,7 +184,7 @@ h1 {
 
 /* Hver playliste er en rund boks */
 .playlist {
-    border: 1px solid #444;
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 12px;
     padding: 40px 10px;
     text-align: center;
@@ -179,21 +192,10 @@ h1 {
 }
 
 .playlist:hover {
-    border-color: #888;
+    border-color: rgba(255, 255, 255, 0.6);
 }
-
-/* Sangene i "Mine likes" kan klikkes for at slette */
-#mine-likes li {
-    cursor: pointer;
-}
-
-#mine-likes li:hover {
-    text-decoration: line-through;
-}
-
 
 /* Billeder til de seks playlister */
-
 #rolig-middag {
     background-image: url("images/middag.jpg");
 }
@@ -218,43 +220,27 @@ h1 {
     background-image: url("images/chill.jpg");
 }
 
-/* Fælles indstillinger for billederne */
+/* Fælles indstillinger for billederne – og større bokse */
 .playlist-grid .playlist {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     color: white;
     text-shadow: 2px 2px 4px black;
-}
-
-/* Højre kolonne */
-.hoejre h3 {
-    margin-top: auto;
-}
-
-/* Gør billederne på playlisterne større */
-.playlist-grid .playlist {
     padding: 65px 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
-/* Flytter Mine likes ned i bunden */
-.hoejre h3 {
-    margin-top: auto;
-}
-/* Flyt Mine likes længere ned */
-.hoejre {
-    display: flex;
-    flex-direction: column;
-}
-
+/* Flytter "Mine likes" længere ned */
 .hoejre h3 {
     margin-top: 80px;
 }
-/* Sangene i køen kan klikkes for at fjerne dem */
-#koe li {
+
+/* Sangene i "Mine likes" kan klikkes for at slette */
+#mine-likes li {
     cursor: pointer;
 }
 
-#koe li:hover {
+#mine-likes li:hover {
     text-decoration: line-through;
 }
