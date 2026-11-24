@@ -268,8 +268,30 @@ h1 {
     text-decoration: line-through;
 }
 
-/* NYT: Mine likes får en scroll i stedet for at gøre siden længere */
+/* Mine likes får en scroll i stedet for at gøre siden længere */
 #mine-likes {
     max-height: 250px;
     overflow-y: auto;
+}
+
+/* NYT: brugervalget passer til resten af siden */
+#bruger {
+    background: rgba(255, 255, 255, 0.08);       /* svag, gennemsigtig baggrund */
+    color: white;                                /* hvid tekst */
+    border: 2px solid rgba(255, 255, 255, 0.18); /* svag hvid kant */
+    border-radius: 20px;                         /* runde hjørner */
+    padding: 8px 16px;                           /* luft inde i boksen */
+    font-size: 16px;                             /* lidt større tekst */
+    cursor: pointer;                             /* musen bliver til en hånd */
+}
+
+/* NYT: når man klikker på den, bliver kanten hvid i stedet for blå */
+#bruger:focus {
+    outline: none;
+    border-color: white;
+}
+
+/* NYT: navnene i listen er sorte, så de kan læses på Windows */
+#bruger option {
+    color: black;
 }
