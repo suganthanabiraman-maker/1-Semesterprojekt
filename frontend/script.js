@@ -9,6 +9,7 @@ const playButton = document.getElementById('afspil');
 const userSelect = document.getElementById('bruger');
 const likeButton = document.getElementById('like');
 const likesList = document.getElementById('mine-likes');
+const clearQueueButton = document.getElementById('ryd-koe');        // NYT: Ryd køen-knappen
 
 // Appens hukommelse
 let currentGenre = '';
@@ -29,8 +30,9 @@ nextButton.addEventListener('click', onClickNext);
 previousButton.addEventListener('click', onClickPrevious);
 playButton.addEventListener('click', onClickPlay);
 likeButton.addEventListener('click', onClickLike);
-userSelect.addEventListener('change', onChangeUser);                    // ÆNDRET
+userSelect.addEventListener('change', onChangeUser);
 likesList.addEventListener('click', onClickDeleteLike);
+clearQueueButton.addEventListener('click', onClickClearQueue);         // NYT: klik på Ryd køen
 document.getElementById('rolig-middag').addEventListener('click', onClickRoligMiddag);
 document.getElementById('fest').addEventListener('click', onClickFest);
 document.getElementById('loebetur').addEventListener('click', onClickLoebetur);
@@ -56,11 +58,10 @@ async function onSearch() {
     for (let i = 0; i < tracks.length; i++) {
         const li = document.createElement('li');
         li.textContent = `${tracks[i].title} – ${tracks[i].stage_name}`;
-        li.id = tracks[i].track_id;                 // NYT: sangens id, så den kan likes
+        li.id = tracks[i].track_id;
         suggestions.appendChild(li);
     }
 }
-
 
 // Klik på et forslag: sangen spiller i afspilleren
 function onClickSuggestion(event) {
@@ -73,8 +74,6 @@ function onClickSuggestion(event) {
     suggestions.innerHTML = '';
     searchInput.value = '';
 }
-
-
 
 // Fjern en sang fra playlisten
 function onClickQueue(event) {
@@ -168,7 +167,7 @@ async function onClickNext() {
     }
 
     if (queue.children.length > 0) {
-        playTrack(queue.children[0].textContent, queue.children[0].id);   // NYT: id med fra køen
+        playTrack(queue.children[0].textContent, queue.children[0].id);
         queue.children[0].remove();
         return;
     }
@@ -267,25 +266,6 @@ async function onClickDeleteLike(event) {
     showLikes();
 }
 
-// NYT: når man skifter bruger, nulstilles afspilleren og køen
-function onChangeUser() {
-    queue.innerHTML = '';
-    nowPlaying.textContent = 'Nu spiller';
-
-    playlistTracks = [];
-    playlistIndex = 0;
-
-    currentGenre = '';
-    currentTrackId = '';
-    previousText = '';
-    previousId = '';
-
-    isPlaying = false;
-    playButton.textContent = '▶';
-
-    showLikes();
-}
-
 // Vis brugerens likes i listen
 async function showLikes() {
     const user = userSelect.value;
@@ -357,4 +337,30 @@ async function onClickMineLikes() {
     }
 
     playPlaylistTrack();
+}
+
+// Når man skifter bruger, nulstilles afspilleren og køen
+function onChangeUser() {
+    queue.innerHTML = '';
+    nowPlaying.textContent = 'Nu spiller';
+
+    playlistTracks = [];
+    playlistIndex = 0;
+
+    currentGenre = '';
+    currentTrackId = '';
+    previousText = '';
+    previousId = '';
+
+    isPlaying = false;
+    playButton.textContent = '▶';
+
+    showLikes();
+}
+
+// NYT: Ryd køen-knappen sletter alle sange i køen på én gang
+function onClickClearQueue() {
+    queue.innerHTML = '';      // fjern alle sange fra skærmen
+    playlistTracks = [];       // glem playlistens sange
+    playlistIndex = 0;         // start forfra
 }
