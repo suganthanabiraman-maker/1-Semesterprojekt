@@ -15,72 +15,86 @@ await db.query('drop table if exists artists');
 await db.query('drop table if exists genres');
 await db.query('drop table if exists users');
 
-// Tabeller, som andre peger på, oprettes først
+// artists: primærnøgle og navn må ikke være tomt
 await db.query(`
     create table artists (
-        artist_id   integer primary key,                 -- entydighed
-        stage_name  text not null,                       -- fuldstændighed
-        nationality char(2)
+        artist_id        integer          primary key,
+        stage_name       text             not null,
+        nationality      char(2)
     )
 `);
+
+// genres: primærnøgle og navn må ikke være tomt
 await db.query(`
     create table genres (
-        genre_id    integer primary key,                 -- entydighed
-        name        text not null,                       -- fuldstændighed
-        description text
+        genre_id         integer          primary key,
+        name             text             not null,
+        description      text
     )
 `);
+
+// users: primærnøgle, navn må ikke være tomt, ingen ens e-mails
 await db.query(`
     create table users (
-        user_id     bigint primary key,                  -- entydighed
-        signed_up   timestamp,
-        active      boolean,
-        screen_name text not null,                       -- fuldstændighed
-        email       text unique                          -- entydighed
+        user_id          bigint           primary key,
+        signed_up        timestamp,
+        active           boolean,
+        screen_name      text             not null,
+        email            text             unique
     )
 `);
+
+// albums: primærnøgle og fremmednøgle til artists
 await db.query(`
     create table albums (
-        album_id         integer primary key,            -- entydighed
-        artist_id        integer references artists,     -- konsistens (fremmednøgle)
+        album_id         integer          primary key,
+        artist_id        integer          references artists,
         release_date     date,
-        title            text not null,                  -- fuldstændighed
+        title            text             not null,
         riaa_certificate text
     )
 `);
+
+// tracks: primærnøgle, fremmednøgler til albums og genres, prisen må ikke være negativ
 await db.query(`
     create table tracks (
-        track_id      integer primary key,               -- entydighed
-        album_id      integer references albums,         -- konsistens (fremmednøgle)
-        media_type_id integer,
-        genre_id      integer references genres,         -- konsistens (fremmednøgle)
-        milliseconds  integer,
-        bytes         bigint,
-        unit_price    numeric(10, 2) constraint price_not_negative check (unit_price >= 0),  -- gyldighed
-        title         text not null                      -- fuldstændighed
+        track_id         integer          primary key,
+        album_id         integer          references albums,
+        media_type_id    integer,
+        genre_id         integer          references genres,
+        milliseconds     integer,
+        bytes            bigint,
+        unit_price       numeric(10, 2)   check (unit_price >= 0),
+        title            text             not null
     )
 `);
+
+// likes: fremmednøgler til users og tracks, samme sang kan kun likes én gang pr. bruger
 await db.query(`
     create table likes (
-        user_id  bigint references users,                -- konsistens (fremmednøgle)
-        track_id integer references tracks,              -- konsistens (fremmednøgle)
-        liked_on timestamp default now(),
-        primary key (user_id, track_id)                  -- entydighed: én like pr. sang pr. bruger
+        user_id          bigint           references users,
+        track_id         integer          references tracks,
+        liked_on         timestamp        default now(),
+        primary key (user_id, track_id)
     )
 `);
+
+// playlists: primærnøgle og fremmednøgle til users
 await db.query(`
     create table playlists (
-        playlist_id bigint primary key,                  -- entydighed
-        user_id     bigint references users,             -- konsistens (fremmednøgle)
-        created     timestamp,
-        name        text
+        playlist_id      bigint           primary key,
+        user_id          bigint           references users,
+        created          timestamp,
+        name             text
     )
 `);
+
+// playlist_track: fremmednøgler til playlists og tracks, samme sang kun én gang pr. playliste
 await db.query(`
     create table playlist_track (
-        playlist_id bigint references playlists,         -- konsistens (fremmednøgle)
-        track_id    integer references tracks,           -- konsistens (fremmednøgle)
-        primary key (playlist_id, track_id)              -- entydighed
+        playlist_id      bigint           references playlists,
+        track_id         integer          references tracks,
+        primary key (playlist_id, track_id)
     )
 `);
 
@@ -120,12 +134,6 @@ await upload(db, 'db/playlist_track.csv', `
     from stdin
     with csv header encoding 'UTF-8'
 `);
-
-// Indexes, så databasen ikke skal læse alle rækker igennem
-await db.query('create index on tracks (title)');      // søgefeltet
-await db.query('create index on tracks (album_id)');   // join med albums
-await db.query('create index on tracks (genre_id)');   // playlisterne
-await db.query('create index on albums (artist_id)');  // join med artists
 
 await db.end();
 console.log('Database successfully recreated.');
