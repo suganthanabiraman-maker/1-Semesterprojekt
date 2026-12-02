@@ -25,7 +25,6 @@ let playlistIndex = 0;
 // Kobl handlinger til funktioner
 searchInput.addEventListener('input', onSearch);
 suggestions.addEventListener('click', onClickSuggestion);
-queue.addEventListener('click', onClickQueue);
 nextButton.addEventListener('click', onClickNext);
 previousButton.addEventListener('click', onClickPrevious);
 playButton.addEventListener('click', onClickPlay);
@@ -75,45 +74,7 @@ function onClickSuggestion(event) {
     searchInput.value = '';
 }
 
-// Fjern en sang fra playlisten
-function onClickQueue(event) {
-    if (event.target === queue) {
-        return;
-    }
 
-    if (playlistTracks.length === 0) {
-        return;
-    }
-
-    const index = Array.from(queue.children).indexOf(event.target);
-
-    if (index === -1) {
-        return;
-    }
-
-    playlistTracks.splice(index, 1);
-    event.target.remove();
-
-    if (index < playlistIndex) {
-        playlistIndex--;
-    }
-
-    if (index === playlistIndex) {
-        if (playlistIndex >= playlistTracks.length) {
-            playlistIndex = playlistTracks.length - 1;
-        }
-
-        if (playlistTracks.length > 0) {
-            playPlaylistTrack();
-        } else {
-            playlistIndex = 0;
-            nowPlaying.textContent = 'Nu spiller';
-            currentTrackId = '';
-            isPlaying = false;
-            playButton.textContent = '▶';
-        }
-    }
-}
 
 // Spil en sang – bruges af alle knapperne
 function playTrack(text, id) {

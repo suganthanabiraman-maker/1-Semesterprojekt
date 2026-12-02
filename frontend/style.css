@@ -137,14 +137,6 @@ h1 {
     border-radius: 10px;
 }
 
-/* Sangene i køen kan klikkes for at fjerne dem */
-#koe li {
-    cursor: pointer;
-}
-
-#koe li:hover {
-    text-decoration: line-through;
-}
 
 /* Boksen med den sang, der spiller nu */
 .cover {
