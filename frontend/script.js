@@ -74,8 +74,6 @@ function onClickSuggestion(event) {
     searchInput.value = '';
 }
 
-
-
 // Spil en sang – bruges af alle knapperne
 function playTrack(text, id) {
     previousText = nowPlaying.textContent;
