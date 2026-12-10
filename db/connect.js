@@ -20,3 +20,4 @@ export async function connect() {                                 // kaldes fra 
 export function pool() {                                          // kaldes fra server.js 2 → 4
     return new pg.Pool(env);
 }
+
