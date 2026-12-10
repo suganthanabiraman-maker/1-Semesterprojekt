@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <title>SOUNDWAVE</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">                          <!-- style.css -->
 </head>
 <body>
     <h1>SOUNDWAVE</h1>
 
-    <select id="bruger">
+    <select id="bruger">                                              <!-- script.js 9 → 32 → 302 -->
         <option value="0">Abi</option>
         <option value="1">Simon</option>
         <option value="2">Oliver</option>
@@ -20,28 +20,28 @@
 
         <div class="venstre">
             <h2>Søg efter musik</h2>
-            <input id="soegefelt" placeholder="Søg på sang, kunstner eller album">
-            <ul id="forslag"></ul>
+            <input id="soegefelt" placeholder="Søg på sang, kunstner eller album">  <!-- script.js 2 → 26 → 46 -->
+            <ul id="forslag"></ul>                                    <!-- script.js 3 → 27 → 66 -->
 
             <h3>I køen</h3>
-            <button id="ryd-koe">Ryd køen</button>
-            <ul id="koe"></ul>
+            <button id="ryd-koe">Ryd køen</button>                    <!-- script.js 12 → 34 → 321 -->
+            <ul id="koe"></ul>                                        <!-- script.js 4 · fyldes i 177, 295 -->
 
             <div class="afspiller">
-                <div class="cover" id="nu-spiller">Nu spiller</div>
+                <div class="cover" id="nu-spiller">Nu spiller</div>   <!-- script.js 5 · ændres i 82 -->
 
                 <div class="knapper">
-                    <button id="forrige">⏮</button>
-                    <button id="afspil">▶</button>
-                    <button id="naeste">⏭</button>
-                    <button id="like">Like</button>
+                    <button id="forrige">⏮</button>                   <!-- script.js 7 → 29 → 101 -->
+                    <button id="afspil">▶</button>                    <!-- script.js 8 → 30 → 90 -->
+                    <button id="naeste">⏭</button>                    <!-- script.js 6 → 28 → 118 -->
+                    <button id="like">Like</button>                   <!-- script.js 10 → 31 → 207 -->
                 </div>
 
-                <div class="tid">
+                <div class="tid">                                     <!-- kun design, ikke koblet til script.js -->
                     <span>0:33</span>
                     <span>3:21</span>
                 </div>
-                <div class="progress">
+                <div class="progress">                                <!-- kun design, ikke koblet til script.js -->
                     <div class="progress-fyld"></div>
                 </div>
             </div>
@@ -51,21 +51,21 @@
             <h2>Playlister og kontekst</h2>
 
             <div class="playlist-grid">
-                <div class="playlist" id="rolig-middag">Rolig Middag</div>
-                <div class="playlist" id="fest">Fest / Hype</div>
-                <div class="playlist" id="loebetur">Løbetur</div>
-                <div class="playlist" id="studiefokus">Studiefokus</div>
-                <div class="playlist" id="late-night">Late Night</div>
-                <div class="playlist" id="chill-lounge">Chill Lounge</div>
+                <div class="playlist" id="rolig-middag">Rolig Middag</div>  <!-- script.js 35 → 245 -->
+                <div class="playlist" id="fest">Fest / Hype</div>     <!-- script.js 36 → 250 -->
+                <div class="playlist" id="loebetur">Løbetur</div>     <!-- script.js 37 → 255 -->
+                <div class="playlist" id="studiefokus">Studiefokus</div>  <!-- script.js 38 → 260 -->
+                <div class="playlist" id="late-night">Late Night</div>  <!-- script.js 39 → 265 -->
+                <div class="playlist" id="chill-lounge">Chill Lounge</div>  <!-- script.js 40 → 270 -->
             </div>
 
             <h3>Mine likes</h3>
-            <div class="playlist" id="mine-likes-playlist">Afspil mine likes</div>
-            <ul id="mine-likes"></ul>
+            <div class="playlist" id="mine-likes-playlist">Afspil mine likes</div>  <!-- script.js 41 → 276 -->
+            <ul id="mine-likes"></ul>                                 <!-- script.js 11 → 33 → 218 -->
         </div>
 
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js"></script>                                 <!-- script.js -->
 </body>
 </html>

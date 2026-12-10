@@ -1,5 +1,5 @@
 /* Hele siden: mørk rød grundfarve */
-body {
+body {                                  /* index.html 8 */
     background: #120306;
     position: relative;
     min-height: 100vh;
@@ -9,7 +9,7 @@ body {
 }
 
 /* Lag 1: Late Night-billedet, sløret og gjort sort/hvidt */
-body::before {
+body::before {                          /* index.html 8 */
     content: "";
     position: fixed;      /* står stille, når man scroller */
     inset: -40px;         /* lidt større end skærmen, så sløringen ikke får kanter */
@@ -20,7 +20,7 @@ body::before {
 }
 
 /* Lag 2: blodrødt lys oven på billedet */
-body::after {
+body::after {                           /* index.html 8 */
     content: "";
     position: fixed;
     inset: 0;
@@ -32,13 +32,13 @@ body::after {
 }
 
 /* Overskriften i midten */
-h1 {
+h1 {                                    /* index.html 9 */
     text-align: center;
     text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
 }
 
 /* To kolonner ved siden af hinanden */
-.Layout {
+.Layout {                               /* index.html 19 */
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
@@ -46,8 +46,8 @@ h1 {
 }
 
 /* Kolonnerne bliver runde "glas"-bokse */
-.venstre,
-.hoejre {
+.venstre,                               /* index.html 21 */
+.hoejre {                               /* index.html 50 */
     background: rgba(25, 6, 10, 0.45);          /* mørkerød, halvt gennemsigtig */
     backdrop-filter: blur(18px);                 /* slører baggrunden bag boksen */
     border: 1px solid rgba(255, 255, 255, 0.14); /* svag hvid kant */
@@ -57,24 +57,24 @@ h1 {
 }
 
 /* Venstre kolonne stabler indholdet lodret */
-.venstre {
+.venstre {                              /* index.html 21 */
     display: flex;
     flex-direction: column;
 }
 
 /* Højre kolonne stabler også indholdet lodret */
-.hoejre {
+.hoejre {                               /* index.html 50 */
     display: flex;
     flex-direction: column;
 }
 
 /* Skubber afspilleren ned i bunden */
-.afspiller {
+.afspiller {                            /* index.html 30 */
     margin-top: auto;
 }
 
 /* Søgefeltet */
-#soegefelt {
+#soegefelt {                            /* index.html 23 · script.js 2 */
     width: 100%;
     box-sizing: border-box;
     padding: 16px 20px;
@@ -86,7 +86,7 @@ h1 {
 }
 
 /* Forslagene under søgefeltet */
-#forslag {
+#forslag {                              /* index.html 24 · script.js 3 */
     list-style: none;
     padding: 0;
     margin: 8px 0 0 0;
@@ -97,49 +97,49 @@ h1 {
 }
 
 /* Skjul feltet, når der ingen resultater er */
-#forslag:empty {
+#forslag:empty {                        /* index.html 24 · tømmes i script.js 48, 73 */
     display: none;
 }
 
-#forslag li {
+#forslag li {                           /* li laves i script.js 58–61 */
     padding: 12px 16px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     cursor: pointer;
 }
 
 /* Sidste resultat har ingen streg under */
-#forslag li:last-child {
+#forslag li:last-child {                /* li laves i script.js 58–61 */
     border-bottom: none;
 }
 
-#forslag li:hover {
+#forslag li:hover {                     /* li laves i script.js 58–61 */
     background: rgba(255, 255, 255, 0.12);
 }
 
 /* Sanglisten (køen) får sin egen scrollbar */
-#koe {
+#koe {                                  /* index.html 28 · script.js 4 */
     max-height: 300px;
     overflow-y: auto;
     scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
     scrollbar-width: thin;
 }
 
-#koe::-webkit-scrollbar {
+#koe::-webkit-scrollbar {               /* index.html 28 */
     width: 8px;
 }
 
-#koe::-webkit-scrollbar-track {
+#koe::-webkit-scrollbar-track {         /* index.html 28 */
     background: transparent;
 }
 
-#koe::-webkit-scrollbar-thumb {
+#koe::-webkit-scrollbar-thumb {         /* index.html 28 */
     background: rgba(255, 255, 255, 0.3);
     border-radius: 10px;
 }
 
 
 /* Boksen med den sang, der spiller nu */
-.cover {
+.cover {                                /* index.html 31 · tekst ændres i script.js 82 */
     height: 200px;
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 12px;
@@ -152,13 +152,13 @@ h1 {
 }
 
 /* Knapperne på række */
-.knapper {
+.knapper {                              /* index.html 33 */
     display: flex;
     justify-content: center;
     gap: 30px;
 }
 
-.knapper button {
+.knapper button {                       /* index.html 34–37 */
     background: none;
     border: none;
     color: white;
@@ -167,7 +167,7 @@ h1 {
 }
 
 /* Tiderne i hver sin side */
-.tid {
+.tid {                                  /* index.html 40 */
     display: flex;
     justify-content: space-between;
     margin-top: 10px;
@@ -175,7 +175,7 @@ h1 {
 }
 
 /* Tidslinjen: den grå bjælke */
-.progress {
+.progress {                             /* index.html 44 */
     height: 8px;
     background: rgba(255, 255, 255, 0.2);
     border-radius: 4px;
@@ -183,7 +183,7 @@ h1 {
 }
 
 /* Tidslinjen: den hvide del */
-.progress-fyld {
+.progress-fyld {                        /* index.html 45 */
     width: 20%;
     height: 100%;
     background: white;
@@ -191,14 +191,14 @@ h1 {
 }
 
 /* Playlisterne i to kolonner */
-.playlist-grid {
+.playlist-grid {                        /* index.html 53 */
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px;
 }
 
 /* Hver playliste er en rund boks */
-.playlist {
+.playlist {                             /* index.html 54–59, 63 */
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 12px;
     padding: 40px 10px;
@@ -206,37 +206,37 @@ h1 {
     cursor: pointer;
 }
 
-.playlist:hover {
+.playlist:hover {                       /* index.html 54–59, 63 */
     border-color: rgba(255, 255, 255, 0.6);
 }
 
 /* Billeder til de seks playlister */
-#rolig-middag {
+#rolig-middag {                         /* index.html 54 · script.js 35 */
     background-image: url("images/middag.jpg");
 }
 
-#fest {
+#fest {                                 /* index.html 55 · script.js 36 */
     background-image: url("images/fest.jpg");
 }
 
-#loebetur {
+#loebetur {                             /* index.html 56 · script.js 37 */
     background-image: url("images/loebetur.jpg");
 }
 
-#studiefokus {
+#studiefokus {                          /* index.html 57 · script.js 38 */
     background-image: url("images/studie.jpg");
 }
 
-#late-night {
+#late-night {                           /* index.html 58 · script.js 39 */
     background-image: url("images/night.jpg");
 }
 
-#chill-lounge {
+#chill-lounge {                         /* index.html 59 · script.js 40 */
     background-image: url("images/chill.jpg");
 }
 
 /* Fælles indstillinger for billederne – og større bokse */
-.playlist-grid .playlist {
+.playlist-grid .playlist {              /* index.html 54–59 */
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -247,27 +247,27 @@ h1 {
 }
 
 /* Flytter "Mine likes" længere ned */
-.hoejre h3 {
+.hoejre h3 {                            /* index.html 62 */
     margin-top: 80px;
 }
 
 /* Sangene i "Mine likes" kan klikkes for at slette */
-#mine-likes li {
+#mine-likes li {                        /* li laves i script.js 237–240 · klik → script.js 218 */
     cursor: pointer;
 }
 
-#mine-likes li:hover {
+#mine-likes li:hover {                  /* li laves i script.js 237–240 */
     text-decoration: line-through;
 }
 
 /* Mine likes får en scroll i stedet for at gøre siden længere */
-#mine-likes {
+#mine-likes {                           /* index.html 64 · script.js 11 */
     max-height: 250px;
     overflow-y: auto;
 }
 
 /* Brugervalget passer til resten af siden */
-#bruger {
+#bruger {                               /* index.html 11 · script.js 9 */
     background: rgba(255, 255, 255, 0.08);       /* svag, gennemsigtig baggrund */
     color: white;                                /* hvid tekst */
     border: 2px solid rgba(255, 255, 255, 0.18); /* svag hvid kant */
@@ -278,19 +278,19 @@ h1 {
 }
 
 /* Når man klikker på den, bliver kanten hvid i stedet for blå */
-#bruger:focus {
+#bruger:focus {                         /* index.html 11 */
     outline: none;
     border-color: white;
 }
 
 /* Listen med navne får mørkerød baggrund (virker på Windows, ikke på Mac) */
-#bruger option {
+#bruger option {                        /* index.html 12–16 */
     background: #2a0a10;
     color: white;
 }
 
 /* NYT: Ryd køen-knappen passer til resten af siden */
-#ryd-koe {
+#ryd-koe {                              /* index.html 27 · script.js 12 */
     background: rgba(255, 255, 255, 0.08);
     color: white;
     border: 1px solid rgba(255, 255, 255, 0.18);
@@ -300,6 +300,6 @@ h1 {
     align-self: flex-start;    /* knappen bliver ikke strakt ud over hele bredden */
 }
 
-#ryd-koe:hover {
+#ryd-koe:hover {                        /* index.html 27 */
     background: rgba(255, 255, 255, 0.18);
 }
